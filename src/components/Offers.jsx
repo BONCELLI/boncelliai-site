@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { ArrowRight, Check, Clock3, Sparkles, Target } from "lucide-react";
 import { useLanguage } from "../i18n/LanguageContext.jsx";
 import { requestPrefill } from "../lib/prefill.js";
@@ -9,6 +10,9 @@ const APP_OFFER = 3; // "Custom app" package: preselects the app topic in the co
 
 export default function Offers({ index }) {
   const { t, path } = useLanguage();
+  // The selected card gets the dark, raised look. It starts on the featured
+  // package; clicking (or tabbing into) any other card moves it there.
+  const [selected, setSelected] = useState(FEATURED);
 
   return (
     <section id="offers" aria-labelledby="offers-title" className="bg-paper py-24 sm:py-32">
@@ -17,35 +21,40 @@ export default function Offers({ index }) {
 
         <ul className="mt-16 grid gap-5 sm:grid-cols-2 xl:grid-cols-4 xl:items-stretch">
           {t.offers.items.map((offer, index) => {
-            const featured = index === FEATURED;
+            const popular = index === FEATURED;
+            const featured = index === selected;
             return (
               <li
                 key={offer.name}
                 data-reveal
                 data-spotlight
+                aria-current={featured ? "true" : undefined}
+                onClick={() => setSelected(index)}
+                onFocusCapture={() => setSelected(index)}
                 style={{ "--reveal-delay": `${index * 100}ms` }}
-                className={`spotlight relative flex flex-col overflow-hidden rounded-3xl border p-7 transition-[box-shadow,border-color,transform] duration-300 hover:-translate-y-1 sm:p-8 xl:p-7 ${
+                className={`spotlight relative flex cursor-pointer flex-col overflow-hidden rounded-3xl border p-7 transition-[box-shadow,border-color,background-color,color,transform,margin] duration-500 ease-out sm:p-8 xl:p-7 ${
                   featured
-                    ? "on-dark border-navy-800 bg-navy-900 text-white shadow-glow xl:-my-4"
-                    : "border-navy-100 bg-white shadow-card hover:border-accent/30 hover:shadow-card-hover"
+                    ? "on-dark z-10 -translate-y-2 scale-[1.02] border-navy-800 bg-navy-900 text-white shadow-glow xl:-my-4"
+                    : "border-navy-100 bg-white shadow-card hover:-translate-y-1 hover:border-accent/30 hover:shadow-card-hover"
                 }`}
               >
-                {featured && (
-                  <>
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 bg-grid bg-[size:40px_40px] [mask-image:radial-gradient(ellipse_70%_60%_at_50%_0%,black,transparent)]"
-                    />
-                    <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-hero-glow" />
-                  </>
-                )}
+                <div
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute inset-0 bg-grid bg-[size:40px_40px] transition-opacity duration-500 [mask-image:radial-gradient(ellipse_70%_60%_at_50%_0%,black,transparent)] ${
+                    featured ? "opacity-100" : "opacity-0"
+                  }`}
+                />
+                <div
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute inset-0 bg-hero-glow transition-opacity duration-500 ${featured ? "opacity-100" : "opacity-0"}`}
+                />
 
                 <div className="relative">
                   <div className="flex items-center justify-between gap-3">
                     <span className={`font-mono text-xs ${featured ? "text-navy-300" : "text-navy-400"}`}>
                       {String(index + 1).padStart(2, "0")}
                     </span>
-                    {featured && (
+                    {popular && (
                       <span className="inline-flex items-center gap-1.5 rounded-full bg-accent px-3 py-1 text-[0.7rem] font-semibold uppercase tracking-wide text-white">
                         <Sparkles size={12} aria-hidden="true" />
                         {t.offers.popular}
