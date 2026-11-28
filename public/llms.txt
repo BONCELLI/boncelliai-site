@@ -18,7 +18,7 @@ BoncelliAI designs, builds and documents AI agents and workflows that answer cus
 
 - Solutions: conversational AI agents, custom n8n workflows, AI document processing, tool integrations
 - App development: web apps, mobile apps (PWA or native), internal tools and dashboards, AI-powered apps, websites and online stores, back end and APIs. Process: discovery call, mockup and fixed quote, development with regular releases, launch and 30 days of adjustments. Stack: React, Next.js, React Native, Node.js, Supabase, PostgreSQL, Stripe, Claude / OpenAI.
-- Use cases: tier-1 customer support, lead qualification, supplier-invoice entry, appointment reminders, client onboarding, résumé screening (typical gains are estimates)
+- Use cases (20, filterable by customer support, sales, admin, operations): tier-1 customer support, 24/7 bookings, ticket triage, review replies, document-based FAQ, lead qualification, quote follow-ups, personalized outreach, abandoned-cart recovery, call-to-proposal, supplier-invoice entry, email sorting, weekly reports, contract tracking, résumé screening, appointment reminders, client onboarding, stock alerts, meeting notes to tasks, content repurposing (typical gains are estimates)
 - Savings calculator: hours and value freed per year, from hours/week, hourly cost and automatable share
 - Quick diagnostic: three questions that suggest a first automation and a suitable package
 - Packages: Targeted automation (a few days), Full AI agent (1 to 3 weeks, most requested), Automation partner (ongoing monthly), Custom app (3 to 8 weeks, web or mobile, for businesses, individuals and any project). Fixed price quoted after the scoping call.

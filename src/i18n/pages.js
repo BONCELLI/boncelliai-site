@@ -19,7 +19,7 @@ export const pages = {
       solutions: {
         title: "Solutions d'automatisation IA et cas d'usage — BoncelliAI",
         description:
-          "Agents IA conversationnels, workflows n8n, traitement de documents et intégrations d'outils. Six cas d'usage concrets avec le flux automatisé et le gain typique.",
+          "Agents IA conversationnels, workflows n8n, traitement de documents et intégrations d'outils. Une vingtaine de cas d'usage concrets avec le flux automatisé et le gain typique.",
         eyebrow: "Solutions",
         heading: "Ce que l'IA peut faire pour votre entreprise",
         intro:
@@ -99,7 +99,7 @@ export const pages = {
       cards: {
         solutions: {
           title: "Solutions et cas d'usage",
-          text: "Agents IA, workflows n8n, traitement de documents. Six exemples concrets avec le gain typique.",
+          text: "Agents IA, workflows n8n, traitement de documents. Une vingtaine d'exemples concrets avec le gain typique.",
           cta: "Voir les solutions",
         },
         apps: {
@@ -143,7 +143,7 @@ export const pages = {
       solutions: {
         title: "AI Automation Solutions & Use Cases — BoncelliAI",
         description:
-          "Conversational AI agents, n8n workflows, document processing and tool integrations. Six concrete use cases with the automated flow and the typical gain.",
+          "Conversational AI agents, n8n workflows, document processing and tool integrations. Twenty concrete use cases with the automated flow and the typical gain.",
         eyebrow: "Solutions",
         heading: "What AI can do for your business",
         intro: "Four kinds of solutions, with concrete examples by area: customer support, sales, admin and operations.",
@@ -220,7 +220,7 @@ export const pages = {
       cards: {
         solutions: {
           title: "Solutions & use cases",
-          text: "AI agents, n8n workflows, document processing. Six concrete examples with the typical gain.",
+          text: "AI agents, n8n workflows, document processing. Twenty concrete examples with the typical gain.",
           cta: "See solutions",
         },
         apps: {
