@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { ArrowRight, Building2, Check, Rocket, UserRound } from "lucide-react";
 import { AppWindow, Smartphone, LayoutDashboard, BrainCircuit, ShoppingBag, Server } from "lucide-react";
 import { useLanguage } from "../i18n/LanguageContext.jsx";
@@ -77,6 +78,8 @@ export function AppTeaser({ index }) {
 export function AppAudiences({ index }) {
   const { t, path } = useLanguage();
   const a = t.apps.audiences;
+  // All cards start white; the clicked one turns dark and lifts (like Offers).
+  const [selected, setSelected] = useState(null);
 
   return (
     <section id="audiences" aria-labelledby="audiences-title" className="bg-paper py-24 sm:py-32">
@@ -86,25 +89,33 @@ export function AppAudiences({ index }) {
         <ul className="mt-16 grid gap-5 lg:grid-cols-3">
           {a.items.map((item, i) => {
             const Icon = AUDIENCE_ICONS[i];
-            const featured = true; // all audience cards use the dark style
+            const featured = i === selected;
             return (
-              <li
-                key={item.title}
-                data-reveal
+              // data-reveal stays on this wrapper with a fixed className: the
+              // scroll observer adds .is-visible to it, which a re-render of a
+              // dynamic className would remove (the card would vanish).
+              <li key={item.title} data-reveal style={{ "--reveal-delay": `${i * 100}ms` }} className="flex">
+              <div
                 data-spotlight
-                style={{ "--reveal-delay": `${i * 100}ms` }}
-                className={`spotlight group relative flex flex-col overflow-hidden rounded-3xl border p-7 transition-[box-shadow,border-color,transform] duration-300 hover:-translate-y-1 sm:p-9 ${
+                aria-current={featured ? "true" : undefined}
+                onClick={() => setSelected(i)}
+                onFocusCapture={() => setSelected(i)}
+                className={`spotlight group relative flex w-full cursor-pointer flex-col overflow-hidden rounded-3xl border p-7 transition-[box-shadow,border-color,background-color,color,transform] duration-500 ease-out sm:p-9 ${
                   featured
-                    ? "on-dark border-navy-800 bg-navy-900 text-white shadow-card hover:shadow-card-hover"
-                    : "border-navy-100 bg-white shadow-card hover:border-accent/30 hover:shadow-card-hover"
+                    ? "on-dark z-10 -translate-y-2 scale-[1.02] border-navy-800 bg-navy-900 text-white shadow-glow"
+                    : "border-navy-100 bg-white shadow-card hover:-translate-y-1 hover:border-accent/30 hover:shadow-card-hover"
                 }`}
               >
-                {featured && (
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 bg-grid bg-[size:40px_40px] [mask-image:radial-gradient(ellipse_60%_80%_at_100%_0%,black,transparent)]"
-                  />
-                )}
+                <div
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute inset-0 bg-grid bg-[size:40px_40px] transition-opacity duration-500 [mask-image:radial-gradient(ellipse_60%_80%_at_100%_0%,black,transparent)] ${
+                    featured ? "opacity-100" : "opacity-0"
+                  }`}
+                />
+                <div
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute inset-0 bg-hero-glow transition-opacity duration-500 ${featured ? "opacity-100" : "opacity-0"}`}
+                />
                 <div className="relative flex items-start justify-between">
                   <span
                     aria-hidden="true"
@@ -149,6 +160,7 @@ export function AppAudiences({ index }) {
                   {a.cta}
                   <ArrowRight size={16} aria-hidden="true" className="transition-transform duration-200 group-hover/cta:translate-x-1" />
                 </a>
+              </div>
               </li>
             );
           })}
