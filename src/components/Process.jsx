@@ -64,11 +64,11 @@ export default function Process({ index }) {
 
         <ol ref={ref} className="relative mt-16 grid gap-10 md:grid-cols-3 md:gap-8">
           {/* Track (faint) + drawn line + travelling pulse. On desktop it runs
-              from the centre of marker 1 to the centre of marker 3
-              (column 3 starts at 66.67% + 2/3 of the 2rem gap). */}
+              from the centre of column 1 to the centre of column 3, where the
+              markers sit (column width = (100% - 2 gaps of 2rem) / 3). */}
           <span
             aria-hidden="true"
-            className="absolute bottom-6 left-[calc(1.4rem-1px)] top-6 w-0.5 md:bottom-auto md:right-[calc(33.333%-2.733rem)] md:top-[calc(1.4rem-1px)] md:h-0.5 md:w-auto"
+            className="absolute bottom-6 left-[calc(1.4rem-1px)] top-6 w-0.5 md:bottom-auto md:left-[calc(16.667%-0.667rem)] md:right-[calc(16.667%-0.667rem)] md:top-[calc(1.4rem-1px)] md:h-0.5 md:w-auto"
           >
             <span className="absolute inset-0 bg-navy-200/70" />
             <span
@@ -99,7 +99,7 @@ export default function Process({ index }) {
                 {/* Marker: elastic pop when the line reaches it. */}
                 <span
                   aria-hidden="true"
-                  className={`absolute left-0 top-0 z-10 flex h-11 w-11 md:relative ${on ? "" : "process-pending"}`}
+                  className={`absolute left-0 top-0 z-10 flex h-11 w-11 md:relative md:mx-auto ${on ? "" : "process-pending"}`}
                   style={on ? { animation: `marker-pop 0.9s cubic-bezier(0.34,1.56,0.64,1) ${delay} both` } : undefined}
                 >
                   {on && (
