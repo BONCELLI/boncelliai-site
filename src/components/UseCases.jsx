@@ -55,31 +55,31 @@ export default function UseCases({ index }) {
                     exit={{ opacity: 0, scale: 0.96 }}
                     transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
                     data-spotlight
-                    className="spotlight group relative flex flex-col overflow-hidden rounded-3xl border border-navy-100 bg-white p-7 shadow-card transition-[box-shadow,border-color] duration-300 hover:border-accent/30 hover:shadow-card-hover"
+                    className="spotlight on-dark group relative flex flex-col overflow-hidden rounded-3xl border border-white/10 bg-navy-900 p-7 shadow-card transition-[box-shadow,border-color] duration-300 hover:border-accent/50 hover:shadow-glow"
                   >
                     <div className="relative flex items-center justify-between gap-3">
-                      <span className="font-mono text-[0.7rem] font-medium uppercase tracking-[0.16em] text-navy-400">
+                      <span className="font-mono text-[0.7rem] font-medium uppercase tracking-[0.16em] text-navy-300">
                         {item.industry}
                       </span>
-                      <span className="rounded-full bg-accent/10 px-2.5 py-1 text-[0.7rem] font-semibold text-accent-dark">
+                      <span className="rounded-full bg-accent/20 px-2.5 py-1 text-[0.7rem] font-semibold text-accent-soft">
                         {t.cases.categories[item.category]}
                       </span>
                     </div>
 
-                    <h3 className="relative mt-5 text-xl font-semibold tracking-tight text-navy-900">{item.title}</h3>
-                    <p className="relative mt-2 text-[0.95rem] leading-relaxed text-navy-500">{item.problem}</p>
+                    <h3 className="relative mt-5 text-xl font-semibold tracking-tight text-white">{item.title}</h3>
+                    <p className="relative mt-2 text-[0.95rem] leading-relaxed text-navy-300">{item.problem}</p>
 
-                    <div className="relative mt-6 rounded-2xl border border-navy-100 bg-bone/70 p-4">
-                      <p className="font-mono text-[0.65rem] font-medium uppercase tracking-[0.16em] text-navy-400">
+                    <div className="relative mt-6 rounded-2xl border border-white/10 bg-white/[0.04] p-4">
+                      <p className="font-mono text-[0.65rem] font-medium uppercase tracking-[0.16em] text-navy-300">
                         {t.cases.flowLabel}
                       </p>
                       <ol className="mt-3 space-y-2.5">
                         {item.flow.map((step, i) => (
-                          <li key={step} className="flex items-start gap-3 text-sm text-navy-700">
+                          <li key={step} className="flex items-start gap-3 text-sm text-navy-100">
                             <span
                               aria-hidden="true"
                               className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full font-mono text-[0.65rem] font-semibold ${
-                                i === item.flow.length - 1 ? "bg-signal/15 text-emerald-700" : "bg-navy-900 text-white"
+                                i === item.flow.length - 1 ? "bg-signal/20 text-emerald-300" : "bg-accent text-white"
                               }`}
                             >
                               {i + 1}
@@ -91,7 +91,7 @@ export default function UseCases({ index }) {
                     </div>
 
                     <div className="relative mt-auto flex flex-wrap items-center justify-between gap-3 pt-6">
-                      <p className="inline-flex items-center gap-1.5 rounded-full bg-signal/10 px-3 py-1.5 text-xs font-semibold text-emerald-700">
+                      <p className="inline-flex items-center gap-1.5 rounded-full bg-signal/15 px-3 py-1.5 text-xs font-semibold text-emerald-300">
                         <TrendingUp size={14} aria-hidden="true" />
                         <span className="sr-only">{t.cases.gainLabel}: </span>
                         {item.gain}

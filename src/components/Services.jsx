@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Bot, Workflow, DatabaseZap, Plug } from "lucide-react";
 import { useLanguage } from "../i18n/LanguageContext.jsx";
 import SectionHeading from "./SectionHeading.jsx";
@@ -10,6 +11,8 @@ const SPANS = ["lg:col-span-4", "lg:col-span-2", "lg:col-span-2", "lg:col-span-4
 
 export default function Services({ index }) {
   const { t } = useLanguage();
+  // All cards start white; the clicked one turns dark and lifts (like Offers).
+  const [selected, setSelected] = useState(null);
 
   return (
     <section id="services" aria-labelledby="services-title" className="bg-paper py-24 sm:py-32">
@@ -25,25 +28,34 @@ export default function Services({ index }) {
         <ul className="mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-6">
           {t.services.items.map((service, index) => {
             const Icon = ICONS[index];
-            const featured = index === 0;
+            const featured = index === selected;
             return (
-              <li
-                key={service.title}
-                data-reveal
+              // data-reveal stays on this wrapper with a fixed className: the
+              // scroll observer adds .is-visible to it, which a re-render of a
+              // dynamic className would remove (the card would vanish).
+              <li key={service.title} data-reveal style={{ "--reveal-delay": `${(index % 2) * 90}ms` }} className={`flex ${SPANS[index]}`}>
+              <div
                 data-spotlight
-                style={{ "--reveal-delay": `${(index % 2) * 90}ms` }}
-                className={`spotlight group relative flex flex-col overflow-hidden rounded-3xl border p-7 transition-[box-shadow,border-color,transform] duration-300 hover:-translate-y-1 sm:p-9 ${SPANS[index]} ${
+                tabIndex={0}
+                aria-current={featured ? "true" : undefined}
+                onClick={() => setSelected(index)}
+                onFocus={() => setSelected(index)}
+                className={`spotlight group relative flex w-full cursor-pointer flex-col overflow-hidden rounded-3xl border p-7 transition-[box-shadow,border-color,background-color,color,transform] duration-500 ease-out sm:p-9 ${
                   featured
-                    ? "on-dark border-navy-800 bg-navy-900 text-white shadow-card hover:shadow-card-hover"
-                    : "border-navy-100 bg-white shadow-card hover:border-accent/30 hover:shadow-card-hover"
+                    ? "on-dark z-10 -translate-y-2 scale-[1.02] border-navy-800 bg-navy-900 text-white shadow-glow"
+                    : "border-navy-100 bg-white shadow-card hover:-translate-y-1 hover:border-accent/30 hover:shadow-card-hover"
                 }`}
               >
-                {featured && (
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 bg-grid bg-[size:40px_40px] [mask-image:radial-gradient(ellipse_60%_80%_at_100%_0%,black,transparent)]"
-                  />
-                )}
+                <div
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute inset-0 bg-grid bg-[size:40px_40px] transition-opacity duration-500 [mask-image:radial-gradient(ellipse_60%_80%_at_100%_0%,black,transparent)] ${
+                    featured ? "opacity-100" : "opacity-0"
+                  }`}
+                />
+                <div
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute inset-0 bg-hero-glow transition-opacity duration-500 ${featured ? "opacity-100" : "opacity-0"}`}
+                />
                 <div className="relative flex items-start justify-between">
                   <span
                     aria-hidden="true"
@@ -67,6 +79,7 @@ export default function Services({ index }) {
                 <p className={`relative mt-3 max-w-md text-[0.95rem] leading-relaxed ${featured ? "text-navy-200" : "text-navy-500"}`}>
                   {service.description}
                 </p>
+              </div>
               </li>
             );
           })}
