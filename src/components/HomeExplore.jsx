@@ -1,15 +1,19 @@
-import { ArrowRight, Calculator, Layers, Package, UserRound } from "lucide-react";
+import { AppWindow, ArrowRight, Calculator, Layers, Package, UserRound } from "lucide-react";
 import { useLanguage } from "../i18n/LanguageContext.jsx";
 import SectionHeading from "./SectionHeading.jsx";
 
 // Home page index: one large card per inner page, so the landing page stays
 // short and visitors jump straight to what they came for.
+// Two featured cards on the first row, three on the second (lg); the odd
+// last card spans the full row on the 2-column (sm) layout.
 const ITEMS = [
   ["solutions", Layers],
+  ["apps", AppWindow],
   ["tools", Calculator],
   ["offers", Package],
   ["about", UserRound],
 ];
+const SPANS = ["lg:col-span-3", "lg:col-span-3", "lg:col-span-2", "lg:col-span-2", "sm:col-span-2 lg:col-span-2"];
 
 export default function HomeExplore() {
   const { t, path } = useLanguage();
@@ -20,17 +24,17 @@ export default function HomeExplore() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <SectionHeading id="explore-title" eyebrow={e.eyebrow} title={e.title} subtitle={e.subtitle} />
 
-        <ul className="mt-14 grid gap-5 sm:grid-cols-2">
+        <ul className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-6">
           {ITEMS.map(([key, Icon], index) => {
             const card = e.cards[key];
-            const featured = index === 0;
+            const featured = index < 2;
             return (
               <li
                 key={key}
                 data-reveal
                 data-spotlight
                 style={{ "--reveal-delay": `${(index % 2) * 90}ms` }}
-                className={`spotlight group relative overflow-hidden rounded-3xl border transition-[box-shadow,border-color,transform] duration-300 hover:-translate-y-1 ${
+                className={`spotlight group relative overflow-hidden rounded-3xl border transition-[box-shadow,border-color,transform] duration-300 hover:-translate-y-1 ${SPANS[index]} ${
                   featured
                     ? "on-dark border-navy-800 bg-navy-900 shadow-card hover:shadow-card-hover"
                     : "border-navy-100 bg-white shadow-card hover:border-accent/30 hover:shadow-card-hover"

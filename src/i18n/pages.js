@@ -6,6 +6,7 @@ export const pages = {
     nav: {
       home: "Accueil",
       solutions: "Solutions",
+      apps: "Applications",
       tools: "Outils gratuits",
       offers: "Offres",
       about: "À propos",
@@ -26,6 +27,20 @@ export const pages = {
         anchors: [
           { id: "services", label: "Solutions" },
           { id: "cases", label: "Cas d'usage" },
+        ],
+      },
+      apps: {
+        title: "Création d'applications sur mesure pour entreprises et particuliers — BoncelliAI",
+        description:
+          "Applications web et mobiles, outils internes, MVP, SaaS et applications propulsées par l'IA. Pour les entreprises, les particuliers et les projets de tout genre. Maquette et prix fixe avant le développement.",
+        eyebrow: "Création d'applications",
+        heading: "Votre application, de l'idée à la mise en ligne",
+        intro:
+          "Entreprise, particulier ou projet original : je conçois et développe des applications web et mobiles sur mesure, simples à utiliser et prêtes à grandir.",
+        anchors: [
+          { id: "audiences", label: "Pour qui" },
+          { id: "kinds", label: "Ce que je développe" },
+          { id: "app-process", label: "Déroulement" },
         ],
       },
       tools: {
@@ -78,13 +93,18 @@ export const pages = {
     },
     explore: {
       eyebrow: "Explorer",
-      title: "Tout ce qu'il faut savoir, en quatre pages",
+      title: "Tout ce qu'il faut savoir, en cinq pages",
       subtitle: "Allez directement à ce qui vous intéresse.",
       cards: {
         solutions: {
           title: "Solutions et cas d'usage",
           text: "Agents IA, workflows n8n, traitement de documents. Six exemples concrets avec le gain typique.",
           cta: "Voir les solutions",
+        },
+        apps: {
+          title: "Création d'applications",
+          text: "Applications web et mobiles sur mesure pour entreprises, particuliers et projets de tout genre.",
+          cta: "Découvrir l'offre",
         },
         tools: {
           title: "Calculateur et diagnostic",
@@ -109,6 +129,7 @@ export const pages = {
     nav: {
       home: "Home",
       solutions: "Solutions",
+      apps: "Apps",
       tools: "Free tools",
       offers: "Packages",
       about: "About",
@@ -128,6 +149,20 @@ export const pages = {
         anchors: [
           { id: "services", label: "Solutions" },
           { id: "cases", label: "Use cases" },
+        ],
+      },
+      apps: {
+        title: "Custom App Development for Businesses & Individuals — BoncelliAI",
+        description:
+          "Web and mobile apps, internal tools, MVPs, SaaS and AI-powered apps. For businesses, individuals and projects of every kind. Mockup and fixed price before development.",
+        eyebrow: "App development",
+        heading: "Your app, from idea to launch",
+        intro:
+          "Business, individual or original idea: I design and build custom web and mobile apps that are easy to use and ready to grow.",
+        anchors: [
+          { id: "audiences", label: "Who it's for" },
+          { id: "kinds", label: "What I build" },
+          { id: "app-process", label: "How it works" },
         ],
       },
       tools: {
@@ -178,13 +213,18 @@ export const pages = {
     },
     explore: {
       eyebrow: "Explore",
-      title: "Everything you need to know, in four pages",
+      title: "Everything you need to know, in five pages",
       subtitle: "Jump straight to what interests you.",
       cards: {
         solutions: {
           title: "Solutions & use cases",
           text: "AI agents, n8n workflows, document processing. Six concrete examples with the typical gain.",
           cta: "See solutions",
+        },
+        apps: {
+          title: "App development",
+          text: "Custom web and mobile apps for businesses, individuals and projects of every kind.",
+          cta: "Explore the offer",
         },
         tools: {
           title: "Calculator & diagnostic",

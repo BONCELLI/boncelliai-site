@@ -5,7 +5,7 @@ import { siteConfig } from "../siteConfig.js";
 import Logo from "./Logo.jsx";
 
 // [page, #hash] pairs; labels come from t.pages.nav.
-const LINKS = [["home"], ["solutions"], ["tools"], ["offers"], ["about"], ["contact"], ["offers", "#faq", "faq"]];
+const LINKS = [["home"], ["solutions"], ["apps"], ["tools"], ["offers"], ["about"], ["contact"], ["offers", "#faq", "faq"]];
 const NAMES = { fr: "Français", en: "English" };
 
 export default function Footer() {

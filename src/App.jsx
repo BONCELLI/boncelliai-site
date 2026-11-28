@@ -16,6 +16,7 @@ import Faq from "./components/Faq.jsx";
 import Contact from "./components/Contact.jsx";
 import PageHero from "./components/PageHero.jsx";
 import HomeExplore from "./components/HomeExplore.jsx";
+import { AppAudiences, AppKinds, AppSteps } from "./components/AppDevelopment.jsx";
 import Footer from "./components/Footer.jsx";
 import MobileCta from "./components/MobileCta.jsx";
 import BackToTop from "./components/BackToTop.jsx";
@@ -88,6 +89,15 @@ const PAGES = {
       <PageHero />
       <Services index="01" />
       <UseCases index="02" />
+      <CtaBand />
+    </>
+  ),
+  apps: () => (
+    <>
+      <PageHero />
+      <AppAudiences index="01" />
+      <AppKinds index="02" />
+      <AppSteps index="03" />
       <CtaBand />
     </>
   ),

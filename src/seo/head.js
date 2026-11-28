@@ -48,20 +48,32 @@ function structuredData(lang, page) {
         founder: { "@id": personId },
         areaServed: { "@type": "Place", name: "Worldwide" },
         availableLanguage: ["fr", "en"],
-        knowsAbout: ["AI automation", "AI agents", "n8n", "Claude API", "OpenAI API", "Workflow automation"],
+        knowsAbout: ["AI automation", "AI agents", "n8n", "Claude API", "OpenAI API", "Workflow automation", "Custom app development", "Web and mobile apps"],
         sameAs,
         hasOfferCatalog: {
           "@type": "OfferCatalog",
           name: t.offers.title,
-          itemListElement: t.offers.items.map((offer) => ({
-            "@type": "Offer",
-            itemOffered: {
-              "@type": "Service",
-              name: offer.name,
-              description: `${offer.tagline} ${offer.features.join(", ")}.`,
-              provider: { "@id": orgId },
+          itemListElement: [
+            ...t.offers.items.map((offer) => ({
+              "@type": "Offer",
+              itemOffered: {
+                "@type": "Service",
+                name: offer.name,
+                description: `${offer.tagline} ${offer.features.join(", ")}.`,
+                provider: { "@id": orgId },
+              },
+            })),
+            {
+              "@type": "Offer",
+              itemOffered: {
+                "@type": "Service",
+                name: t.pages.meta.apps.eyebrow,
+                description: t.pages.meta.apps.description,
+                url: pageUrl(lang, "apps"),
+                provider: { "@id": orgId },
+              },
             },
-          })),
+          ],
         },
       },
       {

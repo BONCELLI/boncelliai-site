@@ -8,6 +8,7 @@ BoncelliAI designs, builds and documents AI agents and workflows that answer cus
 
 - [Accueil (FR-CA)](https://www.boncelliai.com/) / [Home (EN-CA)](https://www.boncelliai.com/en/): overview and links to every page
 - [Solutions](https://www.boncelliai.com/solutions/) / [EN](https://www.boncelliai.com/en/solutions/): solutions and use cases
+- [Applications](https://www.boncelliai.com/applications/) / [Apps](https://www.boncelliai.com/en/apps/): custom web and mobile app development for businesses, individuals and projects of every kind
 - [Outils gratuits](https://www.boncelliai.com/outils/) / [Free tools](https://www.boncelliai.com/en/tools/): savings calculator and quick diagnostic
 - [Offres](https://www.boncelliai.com/offres/) / [Packages](https://www.boncelliai.com/en/packages/): packages, commitments and FAQ
 - [À propos](https://www.boncelliai.com/a-propos/) / [About](https://www.boncelliai.com/en/about/): who is behind BoncelliAI and the process
@@ -16,6 +17,7 @@ BoncelliAI designs, builds and documents AI agents and workflows that answer cus
 ## Sections
 
 - Solutions: conversational AI agents, custom n8n workflows, AI document processing, tool integrations
+- App development: web apps, mobile apps (PWA or native), internal tools and dashboards, AI-powered apps, websites and online stores, back end and APIs. Process: discovery call, mockup and fixed quote, development with regular releases, launch and 30 days of adjustments. Stack: React, Next.js, React Native, Node.js, Supabase, PostgreSQL, Stripe, Claude / OpenAI.
 - Use cases: tier-1 customer support, lead qualification, supplier-invoice entry, appointment reminders, client onboarding, résumé screening (typical gains are estimates)
 - Savings calculator: hours and value freed per year, from hours/week, hourly cost and automatable share
 - Quick diagnostic: three questions that suggest a first automation and a suitable package

@@ -1,12 +1,12 @@
 // Site map: every page exists once per language at its own clean URL
 // (prerendered to <path>/index.html by scripts/prerender.mjs).
-export const PAGE_KEYS = ["home", "solutions", "tools", "offers", "about", "contact"];
+export const PAGE_KEYS = ["home", "solutions", "apps", "tools", "offers", "about", "contact"];
 
 const PREFIX = { fr: "/", en: "/en/" };
 
 export const SLUGS = {
-  fr: { home: "", solutions: "solutions", tools: "outils", offers: "offres", about: "a-propos", contact: "contact" },
-  en: { home: "", solutions: "solutions", tools: "tools", offers: "packages", about: "about", contact: "contact" },
+  fr: { home: "", solutions: "solutions", apps: "applications", tools: "outils", offers: "offres", about: "a-propos", contact: "contact" },
+  en: { home: "", solutions: "solutions", apps: "apps", tools: "tools", offers: "packages", about: "about", contact: "contact" },
 };
 
 export function pagePath(lang, page = "home") {

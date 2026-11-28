@@ -7,5 +7,9 @@
 import { fr } from "./fr.js";
 import { en } from "./en.js";
 import { pages } from "./pages.js";
+import { apps } from "./apps.js";
 
-export const translations = { fr: { ...fr, pages: pages.fr }, en: { ...en, pages: pages.en } };
+export const translations = {
+  fr: { ...fr, pages: pages.fr, apps: apps.fr },
+  en: { ...en, pages: pages.en, apps: apps.en },
+};

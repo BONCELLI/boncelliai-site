@@ -377,6 +377,10 @@ export const fr = {
         a: "Un workflow suit des règles fixes : si A, alors B. Un agent IA comprend un contexte (un courriel, un document) et décide de l'action à poser. Je combine les deux : l'agent raisonne, le workflow exécute de façon fiable.",
       },
       {
+        q: "Créez-vous aussi des applications sur mesure?",
+        a: "Oui. Je développe des applications web et mobiles pour les entreprises, les particuliers et les projets de tout genre : outils internes, portails clients, MVP, boutiques en ligne ou applications propulsées par l'IA. Vous recevez une maquette et un prix fixe avant le développement.",
+      },
+      {
         q: "Travaillez-vous avec des entreprises hors du Canada?",
         a: "Oui. Les projets se font entièrement à distance, en français ou en anglais, avec des clients au Canada, en Europe et aux États-Unis. Les échanges passent par visioconférence et courriel.",
       },
@@ -409,8 +413,8 @@ export const fr = {
     company: "Entreprise",
     optional: "facultatif",
     companyPlaceholder: "Nom de votre entreprise",
-    topicLabel: "Ce que vous voulez automatiser",
-    topics: ["Support client", "Prospects", "Documents et factures", "Intégrations", "Autre"],
+    topicLabel: "Votre projet",
+    topics: ["Support client", "Prospects", "Documents et factures", "Intégrations", "Création d'application", "Autre"],
     privacy: "Vos informations restent confidentielles et servent uniquement à vous répondre.",
     replyNote: "Réponse rapide, en français ou en anglais.",
     directTitle: "Ou écrivez-moi directement",

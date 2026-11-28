@@ -370,6 +370,10 @@ export const en = {
         a: "A workflow follows fixed rules: if A, then B. An AI agent understands context (an email, a document) and decides what action to take. I combine both: the agent reasons, the workflow executes reliably.",
       },
       {
+        q: "Do you also build custom apps?",
+        a: "Yes. I build web and mobile apps for businesses, individuals and projects of every kind: internal tools, client portals, MVPs, online stores or AI-powered apps. You get a mockup and a fixed price before development starts.",
+      },
+      {
         q: "Do you work with businesses outside Canada?",
         a: "Yes. Projects are fully remote, in English or French, with clients in Canada, Europe and the United States. We communicate by video call and email.",
       },
@@ -401,8 +405,8 @@ export const en = {
     company: "Company",
     optional: "optional",
     companyPlaceholder: "Your company name",
-    topicLabel: "What you want to automate",
-    topics: ["Customer support", "Leads", "Documents & invoices", "Integrations", "Other"],
+    topicLabel: "Your project",
+    topics: ["Customer support", "Leads", "Documents & invoices", "Integrations", "App development", "Other"],
     privacy: "Your information stays confidential and is only used to reply to you.",
     replyNote: "Fast reply, in English or French.",
     directTitle: "Or email me directly",

@@ -5,7 +5,7 @@ import LanguageSwitcher from "./LanguageSwitcher.jsx";
 import Logo from "./Logo.jsx";
 
 // One link per page; the current page is highlighted (aria-current="page").
-const NAV_PAGES = ["solutions", "tools", "offers", "about", "contact"];
+const NAV_PAGES = ["solutions", "apps", "tools", "offers", "about", "contact"];
 
 export default function Navbar() {
   const { t, page, path } = useLanguage();

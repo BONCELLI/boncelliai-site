@@ -14,7 +14,7 @@ export const siteConfig = {
   // "book a slot" button appears next to the contact form. Leave "" to hide.
   bookingUrl: "",
 
-  email: "franklaro61@gmail.com",
+  email: "contact@boncelliai.com",
 
   fiverrUrl: "https://www.fiverr.com/s/8xdlpVg",
   upworkUrl: "https://www.upwork.com/freelancers/boncelli?mp_source=share",
