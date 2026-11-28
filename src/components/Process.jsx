@@ -123,26 +123,27 @@ export default function Process({ index }) {
                 {/* Card: bounces up into place just after its marker lights up. */}
                 <div
                   data-spotlight
-                  className={`spotlight relative overflow-hidden rounded-3xl border border-navy-100 bg-white/80 p-6 shadow-card backdrop-blur-sm transition-[box-shadow,border-color,transform] duration-300 group-hover:-translate-y-1.5 group-hover:border-accent/30 group-hover:shadow-card-hover md:mt-7 ${
+                  className={`spotlight on-dark relative overflow-hidden rounded-3xl border border-white/10 bg-navy-900 p-6 shadow-card transition-[box-shadow,border-color,transform] duration-300 group-hover:-translate-y-1.5 group-hover:border-accent/50 group-hover:shadow-glow md:mt-7 md:text-center ${
                     on ? "" : "process-pending"
                   }`}
                   style={on && !settled ? { animation: `bounce-in 1s cubic-bezier(0.34,1.56,0.64,1) ${reach + 120}ms both` } : undefined}
                 >
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 bg-grid-ink bg-[size:22px_22px] opacity-60 [mask-image:radial-gradient(ellipse_70%_60%_at_100%_0%,black,transparent)]"
+                    className="pointer-events-none absolute inset-0 bg-grid bg-[size:22px_22px] [mask-image:radial-gradient(ellipse_80%_70%_at_50%_0%,black,transparent)]"
                   />
+                  <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-hero-glow opacity-70" />
                   <span
                     aria-hidden="true"
-                    className="pointer-events-none absolute -right-2 -top-6 select-none font-heading text-[6.5rem] font-bold leading-none text-accent/[0.06]"
+                    className="pointer-events-none absolute -right-2 -top-6 select-none font-heading text-[6.5rem] font-bold leading-none text-white/[0.05]"
                   >
                     {i + 1}
                   </span>
-                  <p className="relative inline-flex items-center rounded-full bg-accent/15 px-3 py-1 font-mono text-[0.68rem] font-medium uppercase tracking-[0.14em] text-accent-dark">
+                  <p className="relative inline-flex items-center rounded-full bg-accent/20 px-3 py-1 font-mono text-[0.68rem] font-medium uppercase tracking-[0.14em] text-accent-soft">
                     {step.duration}
                   </p>
-                  <h3 className="relative mt-3 text-xl font-semibold tracking-tight text-navy-900">{step.title}</h3>
-                  <p className="relative mt-3 max-w-sm text-[0.95rem] leading-relaxed text-navy-500">{step.description}</p>
+                  <h3 className="relative mt-3 text-xl font-semibold tracking-tight text-white">{step.title}</h3>
+                  <p className="relative mt-3 max-w-sm text-[0.95rem] leading-relaxed text-navy-300 md:mx-auto">{step.description}</p>
                 </div>
               </li>
             );
