@@ -7,29 +7,24 @@ import SectionHeading from "./SectionHeading.jsx";
 // Same order as `about.highlights` in translations.
 const HIGHLIGHT_ICONS = [Sparkles, Wrench, Languages, Globe2];
 
-// Gentle 3D tilt that follows the pointer (mouse only; touch stays flat).
-function useTilt() {
+// Brand-coloured glow that follows the mouse across the card (no tilt or
+// deformation). Writes --mx/--my in px; touch devices never set them.
+function useGlow() {
   const ref = useRef(null);
   const onPointerMove = (e) => {
     if (e.pointerType !== "mouse" || !ref.current) return;
     const rect = ref.current.getBoundingClientRect();
-    const x = (e.clientX - rect.left) / rect.width - 0.5;
-    const y = (e.clientY - rect.top) / rect.height - 0.5;
-    ref.current.style.setProperty("--rx", `${(-y * 6).toFixed(2)}deg`);
-    ref.current.style.setProperty("--ry", `${(x * 8).toFixed(2)}deg`);
+    ref.current.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+    ref.current.style.setProperty("--my", `${e.clientY - rect.top}px`);
   };
-  const onPointerLeave = () => {
-    ref.current?.style.setProperty("--rx", "0deg");
-    ref.current?.style.setProperty("--ry", "0deg");
-  };
-  return { ref, onPointerMove, onPointerLeave };
+  return { ref, onPointerMove };
 }
 
 export default function About({ index }) {
   const { t } = useLanguage();
   const [name, rawRole = ""] = t.about.title.split(" — ");
   const role = rawRole.charAt(0).toUpperCase() + rawRole.slice(1);
-  const tilt = useTilt();
+  const glow = useGlow();
 
   return (
     <section id="about" aria-labelledby="about-title" className="bg-paper py-24 sm:py-32">
@@ -42,18 +37,51 @@ export default function About({ index }) {
           </div>
         </div>
 
-        <aside data-reveal style={{ "--reveal-delay": "120ms" }} aria-label={name} className="relative [perspective:1200px]">
+        <aside data-reveal style={{ "--reveal-delay": "120ms" }} aria-label={name} className="relative">
           {/* Stacked layers behind the card for depth. */}
           <div aria-hidden="true" className="absolute inset-x-6 -bottom-4 top-6 rounded-3xl bg-accent/15 [transform:rotate(3deg)]" />
           <div aria-hidden="true" className="absolute inset-x-3 -bottom-2 top-3 rounded-3xl border border-navy-100 bg-bone [transform:rotate(-1.5deg)]" />
 
           <div
-            ref={tilt.ref}
-            onPointerMove={tilt.onPointerMove}
-            onPointerLeave={tilt.onPointerLeave}
-            className="relative rounded-3xl bg-gradient-to-br from-accent/70 via-navy-200 to-accent-soft/60 p-px shadow-glow transition-transform duration-300 ease-out [transform:rotateX(var(--rx,0deg))_rotateY(var(--ry,0deg))]"
+            ref={glow.ref}
+            onPointerMove={glow.onPointerMove}
+            className="group/card relative rounded-3xl bg-gradient-to-br from-accent/70 via-navy-200 to-accent-soft/60 p-px shadow-glow"
           >
-            <div className="overflow-hidden rounded-[calc(1.5rem-1px)] bg-white">
+            {/* Border light: a brighter rim where the mouse is. */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 rounded-3xl opacity-0 transition-opacity duration-500 group-hover/card:opacity-100"
+              style={{
+                background:
+                  "radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), #8477ff, #34d399 45%, transparent 75%)",
+              }}
+            />
+            <div className="relative overflow-hidden rounded-[calc(1.5rem-1px)] bg-white">
+              {/* Dark, textured shading in the BoncelliAI palette that trails the mouse. */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 z-10 opacity-0 mix-blend-multiply transition-opacity duration-500 group-hover/card:opacity-100"
+                style={{
+                  background:
+                    "radial-gradient(340px circle at var(--mx, 50%) var(--my, 50%), rgba(91,75,255,0.30), rgba(52,211,153,0.10) 40%, rgba(16,19,35,0.10) 55%, transparent 72%)",
+                }}
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 z-10 opacity-0 mix-blend-screen transition-opacity duration-500 group-hover/card:opacity-100"
+                style={{
+                  background:
+                    "radial-gradient(220px circle at var(--mx, 50%) var(--my, 50%), rgba(132,119,255,0.35), rgba(52,211,153,0.12) 50%, transparent 75%)",
+                }}
+              />
+              <div
+                aria-hidden="true"
+                className="noise pointer-events-none absolute inset-0 z-10 !opacity-0 transition-opacity duration-500 group-hover/card:!opacity-[0.07]"
+                style={{
+                  maskImage: "radial-gradient(300px circle at var(--mx, 50%) var(--my, 50%), black, transparent 70%)",
+                  WebkitMaskImage: "radial-gradient(300px circle at var(--mx, 50%) var(--my, 50%), black, transparent 70%)",
+                }}
+              />
               {/* Header: drifting colour blobs, grid and film grain. */}
               <div className="on-dark relative isolate overflow-hidden bg-navy-900 px-7 pb-7 pt-6">
                 <div aria-hidden="true" className="absolute -right-10 -top-16 -z-10 h-44 w-44 animate-aurora rounded-full bg-accent/40 blur-3xl" />
