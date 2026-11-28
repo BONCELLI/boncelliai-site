@@ -50,7 +50,7 @@ export default function About({ index }) {
             {/* Border light: a brighter rim where the mouse is. */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 rounded-3xl opacity-0 transition-opacity duration-500 group-hover/card:opacity-100"
+              className="pointer-events-none absolute inset-0 rounded-3xl opacity-0 transition-opacity duration-500 group-hover/card:opacity-50"
               style={{
                 background:
                   "radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), #8477ff, #34d399 45%, transparent 75%)",
@@ -63,7 +63,7 @@ export default function About({ index }) {
                 className="pointer-events-none absolute inset-0 z-10 opacity-0 mix-blend-multiply transition-opacity duration-500 group-hover/card:opacity-100"
                 style={{
                   background:
-                    "radial-gradient(340px circle at var(--mx, 50%) var(--my, 50%), rgba(91,75,255,0.30), rgba(52,211,153,0.10) 40%, rgba(16,19,35,0.10) 55%, transparent 72%)",
+                    "radial-gradient(340px circle at var(--mx, 50%) var(--my, 50%), rgba(91,75,255,0.12), rgba(52,211,153,0.04) 40%, transparent 70%)",
                 }}
               />
               <div
@@ -71,12 +71,12 @@ export default function About({ index }) {
                 className="pointer-events-none absolute inset-0 z-10 opacity-0 mix-blend-screen transition-opacity duration-500 group-hover/card:opacity-100"
                 style={{
                   background:
-                    "radial-gradient(220px circle at var(--mx, 50%) var(--my, 50%), rgba(132,119,255,0.35), rgba(52,211,153,0.12) 50%, transparent 75%)",
+                    "radial-gradient(220px circle at var(--mx, 50%) var(--my, 50%), rgba(132,119,255,0.18), rgba(52,211,153,0.06) 50%, transparent 75%)",
                 }}
               />
               <div
                 aria-hidden="true"
-                className="noise pointer-events-none absolute inset-0 z-10 !opacity-0 transition-opacity duration-500 group-hover/card:!opacity-[0.07]"
+                className="noise pointer-events-none absolute inset-0 z-10 !opacity-0 transition-opacity duration-500 group-hover/card:!opacity-[0.04]"
                 style={{
                   maskImage: "radial-gradient(300px circle at var(--mx, 50%) var(--my, 50%), black, transparent 70%)",
                   WebkitMaskImage: "radial-gradient(300px circle at var(--mx, 50%) var(--my, 50%), black, transparent 70%)",
