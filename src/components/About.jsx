@@ -1,11 +1,35 @@
+import { useRef } from "react";
+import { Globe2, Languages, Sparkles, Wrench } from "lucide-react";
 import { useLanguage } from "../i18n/LanguageContext.jsx";
 import { LogoMark } from "./Logo.jsx";
 import SectionHeading from "./SectionHeading.jsx";
+
+// Same order as `about.highlights` in translations.
+const HIGHLIGHT_ICONS = [Sparkles, Wrench, Languages, Globe2];
+
+// Gentle 3D tilt that follows the pointer (mouse only; touch stays flat).
+function useTilt() {
+  const ref = useRef(null);
+  const onPointerMove = (e) => {
+    if (e.pointerType !== "mouse" || !ref.current) return;
+    const rect = ref.current.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    ref.current.style.setProperty("--rx", `${(-y * 6).toFixed(2)}deg`);
+    ref.current.style.setProperty("--ry", `${(x * 8).toFixed(2)}deg`);
+  };
+  const onPointerLeave = () => {
+    ref.current?.style.setProperty("--rx", "0deg");
+    ref.current?.style.setProperty("--ry", "0deg");
+  };
+  return { ref, onPointerMove, onPointerLeave };
+}
 
 export default function About({ index }) {
   const { t } = useLanguage();
   const [name, rawRole = ""] = t.about.title.split(" — ");
   const role = rawRole.charAt(0).toUpperCase() + rawRole.slice(1);
+  const tilt = useTilt();
 
   return (
     <section id="about" aria-labelledby="about-title" className="bg-paper py-24 sm:py-32">
@@ -18,29 +42,90 @@ export default function About({ index }) {
           </div>
         </div>
 
-        <aside data-reveal style={{ "--reveal-delay": "120ms" }} aria-label={name} className="relative">
-          <div className="overflow-hidden rounded-3xl border border-navy-100 bg-white shadow-card">
-            <div className="on-dark relative isolate flex items-center gap-4 bg-navy-900 px-7 py-6">
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 -z-10 bg-grid bg-[size:32px_32px] [mask-image:linear-gradient(90deg,transparent,black)]"
-              />
-              <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-navy-800 ring-1 ring-white/10">
-                <LogoMark className="h-8 w-8 text-paper" />
-              </span>
-              <div>
-                <p className="font-heading text-lg font-semibold text-white">{name}</p>
-                <p className="text-sm text-navy-300">{role}</p>
-              </div>
-            </div>
-            <dl className="divide-y divide-navy-100 px-7">
-              {t.about.highlights.map((item) => (
-                <div key={item.label} className="flex items-center justify-between gap-6 py-4">
-                  <dt className="text-sm text-navy-500">{item.label}</dt>
-                  <dd className="text-right text-sm font-semibold text-navy-900">{item.value}</dd>
+        <aside data-reveal style={{ "--reveal-delay": "120ms" }} aria-label={name} className="relative [perspective:1200px]">
+          {/* Stacked layers behind the card for depth. */}
+          <div aria-hidden="true" className="absolute inset-x-6 -bottom-4 top-6 rounded-3xl bg-accent/15 [transform:rotate(3deg)]" />
+          <div aria-hidden="true" className="absolute inset-x-3 -bottom-2 top-3 rounded-3xl border border-navy-100 bg-bone [transform:rotate(-1.5deg)]" />
+
+          <div
+            ref={tilt.ref}
+            onPointerMove={tilt.onPointerMove}
+            onPointerLeave={tilt.onPointerLeave}
+            className="relative rounded-3xl bg-gradient-to-br from-accent/70 via-navy-200 to-accent-soft/60 p-px shadow-glow transition-transform duration-300 ease-out [transform:rotateX(var(--rx,0deg))_rotateY(var(--ry,0deg))]"
+          >
+            <div className="overflow-hidden rounded-[calc(1.5rem-1px)] bg-white">
+              {/* Header: drifting colour blobs, grid and film grain. */}
+              <div className="on-dark relative isolate overflow-hidden bg-navy-900 px-7 pb-7 pt-6">
+                <div aria-hidden="true" className="absolute -right-10 -top-16 -z-10 h-44 w-44 animate-aurora rounded-full bg-accent/40 blur-3xl" />
+                <div aria-hidden="true" className="absolute -bottom-20 -left-10 -z-10 h-40 w-40 animate-aurora-alt rounded-full bg-signal/25 blur-3xl" />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 -z-10 bg-grid bg-[size:28px_28px] [mask-image:radial-gradient(ellipse_80%_90%_at_100%_0%,black,transparent)]"
+                />
+                <div aria-hidden="true" className="noise pointer-events-none absolute inset-0 -z-10" />
+
+                <div className="flex items-center gap-4">
+                  <span className="relative flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-2xl">
+                    <span
+                      aria-hidden="true"
+                      className="absolute -inset-4 animate-spin-slow bg-[conic-gradient(from_0deg,#5b4bff,#34d399,#b4abff,#5b4bff)]"
+                    />
+                    <span className="relative flex h-[3.6rem] w-[3.6rem] items-center justify-center rounded-[0.9rem] bg-navy-900">
+                      <LogoMark className="h-8 w-8 text-paper" />
+                    </span>
+                  </span>
+                  <div>
+                    <p className="font-heading text-xl font-semibold text-white">{name}</p>
+                    <p className="text-sm text-navy-300">{role}</p>
+                  </div>
                 </div>
-              ))}
-            </dl>
+
+                <p className="mt-5 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.06] px-3 py-1.5 text-xs font-medium text-navy-100">
+                  <span className="relative flex h-2 w-2">
+                    <span aria-hidden="true" className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+                    <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+                  </span>
+                  {t.hero.badge}
+                </p>
+              </div>
+
+              {/* Highlights: icon tiles, tool chips, hover lift per row. */}
+              <dl className="space-y-1.5 bg-[radial-gradient(120%_80%_at_0%_0%,rgba(91,75,255,0.06),transparent_60%)] p-4">
+                {t.about.highlights.map((item, i) => {
+                  const Icon = HIGHLIGHT_ICONS[i] || Sparkles;
+                  const chips = item.value.split(", ");
+                  return (
+                    <div
+                      key={item.label}
+                      data-reveal
+                      style={{ "--reveal-delay": `${250 + i * 110}ms` }}
+                      className="group flex items-center gap-4 rounded-2xl px-3 py-3 transition-colors duration-200 hover:bg-bone"
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent/10 text-accent-dark shadow-[inset_0_1px_0_rgba(255,255,255,0.8)] transition-all duration-300 group-hover:-rotate-6 group-hover:scale-110 group-hover:bg-accent group-hover:text-white"
+                      >
+                        <Icon size={18} />
+                      </span>
+                      <div className="min-w-0 flex-1">
+                        <dt className="font-mono text-[0.68rem] font-medium uppercase tracking-[0.14em] text-navy-400">{item.label}</dt>
+                        <dd className="mt-1 flex flex-wrap gap-1.5">
+                          {chips.length > 1 ? (
+                            chips.map((chip) => (
+                              <span key={chip} className="rounded-full border border-navy-100 bg-white px-2.5 py-0.5 text-xs font-semibold text-navy-800 shadow-sm">
+                                {chip}
+                              </span>
+                            ))
+                          ) : (
+                            <span className="text-sm font-semibold text-navy-900">{item.value}</span>
+                          )}
+                        </dd>
+                      </div>
+                    </div>
+                  );
+                })}
+              </dl>
+            </div>
           </div>
         </aside>
       </div>

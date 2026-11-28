@@ -85,6 +85,7 @@ export default {
         "marquee-reverse": "marquee-reverse 70s linear infinite",
         aurora: "aurora 18s ease-in-out infinite",
         "aurora-alt": "aurora-alt 24s ease-in-out infinite",
+        "spin-slow": "spin 7s linear infinite",
       },
     },
   },
