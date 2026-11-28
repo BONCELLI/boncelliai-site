@@ -36,7 +36,7 @@ export default function Process({ index }) {
 
   useEffect(() => {
     if (!on) return undefined;
-    const id = setTimeout(() => setSettled(true), LINE_MS + 700);
+    const id = setTimeout(() => setSettled(true), LINE_MS + 1400);
     return () => clearTimeout(id);
   }, [on]);
 
@@ -44,7 +44,15 @@ export default function Process({ index }) {
   const reachDelay = (i) => (steps.length > 1 ? (i / (steps.length - 1)) * LINE_MS : 0);
 
   return (
-    <section id="process" aria-labelledby="process-title" className="border-y border-navy-100 bg-bone py-24 sm:py-32">
+    <section id="process" aria-labelledby="process-title" className="relative isolate overflow-hidden border-y border-navy-100 bg-bone py-24 sm:py-32">
+      {/* Texture: ink grid, film grain and two slow-drifting brand-colour blobs. */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 bg-grid-ink bg-[size:36px_36px] [mask-image:radial-gradient(ellipse_75%_70%_at_50%_45%,black,transparent)]"
+      />
+      <div aria-hidden="true" className="pointer-events-none absolute -left-24 top-1/3 -z-10 h-72 w-72 animate-aurora rounded-full bg-accent/15 blur-3xl" />
+      <div aria-hidden="true" className="pointer-events-none absolute -right-24 bottom-0 -z-10 h-72 w-72 animate-aurora-alt rounded-full bg-signal/15 blur-3xl" />
+      <div aria-hidden="true" className="noise pointer-events-none absolute inset-0 -z-10 !opacity-[0.12]" />
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <SectionHeading
           id="process-title"
@@ -84,15 +92,20 @@ export default function Process({ index }) {
           </span>
 
           {steps.map((step, i) => {
-            const delay = `${reachDelay(i)}ms`;
+            const reach = reachDelay(i);
+            const delay = `${reach}ms`;
             return (
-              <li key={step.title} data-reveal style={{ "--reveal-delay": `${i * 120}ms` }} className="group relative pl-16 md:pl-0">
-                <span aria-hidden="true" className="absolute left-0 top-0 flex h-11 w-11 md:relative">
-                  {/* Ripple when the line arrives. */}
+              <li key={step.title} className="group relative pl-16 md:pl-0">
+                {/* Marker: elastic pop when the line reaches it. */}
+                <span
+                  aria-hidden="true"
+                  className={`absolute left-0 top-0 z-10 flex h-11 w-11 md:relative ${on ? "" : "process-pending"}`}
+                  style={on ? { animation: `marker-pop 0.9s cubic-bezier(0.34,1.56,0.64,1) ${delay} both` } : undefined}
+                >
                   {on && (
                     <span
                       className="absolute inset-0 rounded-full bg-accent/40 opacity-0"
-                      style={{ animation: `ping 1.2s cubic-bezier(0,0,0.2,1) ${delay} 2` }}
+                      style={{ animation: `ping 1.2s cubic-bezier(0,0,0.2,1) ${reach + 250}ms 2` }}
                     />
                   )}
                   <span
@@ -106,16 +119,31 @@ export default function Process({ index }) {
                     {String(i + 1).padStart(2, "0")}
                   </span>
                 </span>
-                <p
-                  className={`inline-flex items-center rounded-full px-3 py-1 font-mono text-[0.68rem] font-medium uppercase tracking-[0.14em] transition-colors duration-500 md:mt-8 ${
-                    on ? "bg-accent/15 text-accent-dark" : "bg-accent/5 text-navy-400"
+
+                {/* Card: bounces up into place just after its marker lights up. */}
+                <div
+                  data-spotlight
+                  className={`spotlight relative overflow-hidden rounded-3xl border border-navy-100 bg-white/80 p-6 shadow-card backdrop-blur-sm transition-[box-shadow,border-color,transform] duration-300 group-hover:-translate-y-1.5 group-hover:border-accent/30 group-hover:shadow-card-hover md:mt-7 ${
+                    on ? "" : "process-pending"
                   }`}
-                  style={{ transitionDelay: on && !settled ? delay : "0ms" }}
+                  style={on && !settled ? { animation: `bounce-in 1s cubic-bezier(0.34,1.56,0.64,1) ${reach + 120}ms both` } : undefined}
                 >
-                  {step.duration}
-                </p>
-                <h3 className="mt-3 text-xl font-semibold tracking-tight text-navy-900">{step.title}</h3>
-                <p className="mt-3 max-w-sm text-[0.95rem] leading-relaxed text-navy-500">{step.description}</p>
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 bg-grid-ink bg-[size:22px_22px] opacity-60 [mask-image:radial-gradient(ellipse_70%_60%_at_100%_0%,black,transparent)]"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -right-2 -top-6 select-none font-heading text-[6.5rem] font-bold leading-none text-accent/[0.06]"
+                  >
+                    {i + 1}
+                  </span>
+                  <p className="relative inline-flex items-center rounded-full bg-accent/15 px-3 py-1 font-mono text-[0.68rem] font-medium uppercase tracking-[0.14em] text-accent-dark">
+                    {step.duration}
+                  </p>
+                  <h3 className="relative mt-3 text-xl font-semibold tracking-tight text-navy-900">{step.title}</h3>
+                  <p className="relative mt-3 max-w-sm text-[0.95rem] leading-relaxed text-navy-500">{step.description}</p>
+                </div>
               </li>
             );
           })}
