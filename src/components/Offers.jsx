@@ -24,15 +24,16 @@ export default function Offers({ index }) {
             const popular = index === FEATURED;
             const featured = index === selected;
             return (
-              <li
-                key={offer.name}
-                data-reveal
+              // data-reveal sits on this wrapper, whose className never changes:
+              // the scroll observer adds .is-visible to it directly, and a
+              // re-render of a dynamic className would wipe that class out.
+              <li key={offer.name} data-reveal style={{ "--reveal-delay": `${index * 100}ms` }} className="flex">
+              <div
                 data-spotlight
                 aria-current={featured ? "true" : undefined}
                 onClick={() => setSelected(index)}
                 onFocusCapture={() => setSelected(index)}
-                style={{ "--reveal-delay": `${index * 100}ms` }}
-                className={`spotlight relative flex cursor-pointer flex-col overflow-hidden rounded-3xl border p-7 transition-[box-shadow,border-color,background-color,color,transform,margin] duration-500 ease-out sm:p-8 xl:p-7 ${
+                className={`spotlight relative flex w-full cursor-pointer flex-col overflow-hidden rounded-3xl border p-7 transition-[box-shadow,border-color,background-color,color,transform,margin] duration-500 ease-out sm:p-8 xl:p-7 ${
                   featured
                     ? "on-dark z-10 -translate-y-2 scale-[1.02] border-navy-800 bg-navy-900 text-white shadow-glow xl:-my-4"
                     : "border-navy-100 bg-white shadow-card hover:-translate-y-1 hover:border-accent/30 hover:shadow-card-hover"
@@ -122,6 +123,7 @@ export default function Offers({ index }) {
                   {t.offers.cta}
                   <ArrowRight size={16} aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-1" />
                 </a>
+              </div>
               </li>
             );
           })}
