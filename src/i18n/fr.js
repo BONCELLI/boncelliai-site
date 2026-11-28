@@ -279,7 +279,7 @@ export const fr = {
   },
   offers: {
     eyebrow: "Offres",
-    title: "Trois façons de travailler ensemble",
+    title: "Quatre façons de travailler ensemble",
     subtitle:
       "Un prix fixe est remis après l'appel de cadrage, selon le périmètre. Aucune facturation surprise.",
     popular: "Le plus demandé",
@@ -326,6 +326,19 @@ export const fr = {
           "Surveillance et maintenance des systèmes",
           "Réponse prioritaire",
           "Rapport mensuel des gains",
+        ],
+      },
+      {
+        name: "Application sur mesure",
+        tagline: "Votre idée devient une vraie application.",
+        delivery: "3 à 8 semaines",
+        ideal: "Entreprises, particuliers et projets de tout genre",
+        features: [
+          "Maquette des écrans avant le développement",
+          "Application web ou mobile, adaptée à tous les écrans",
+          "Comptes utilisateurs, paiements ou IA selon le besoin",
+          "Code et accès qui vous appartiennent",
+          "30 jours d'ajustements après la mise en ligne",
         ],
       },
     ],

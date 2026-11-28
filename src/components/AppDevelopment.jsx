@@ -14,6 +14,65 @@ function prefillFor(t, title) {
   return () => requestPrefill({ topicIndex: APP_TOPIC_INDEX, message: t.apps.steps.prefill.replace("{title}", title) });
 }
 
+// Short app-development summary shown on the Solutions page, linking to the
+// full Applications page and to the "Custom app" package.
+export function AppTeaser({ index }) {
+  const { t, path } = useLanguage();
+  const s = t.apps.teaser;
+
+  return (
+    <section id="apps" aria-labelledby="apps-teaser-title" className="bg-paper py-24 sm:py-32">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <div
+          data-reveal
+          className="on-dark relative isolate grid gap-10 overflow-hidden rounded-[2rem] bg-navy-900 p-7 shadow-glow sm:p-12 lg:grid-cols-[1.4fr_1fr] lg:items-center"
+        >
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 -z-10 bg-grid bg-[size:44px_44px] [mask-image:radial-gradient(ellipse_70%_90%_at_0%_0%,black,transparent)]"
+          />
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-hero-glow" />
+          <div>
+            <p className="font-mono text-xs font-medium uppercase tracking-[0.16em] text-accent-soft">
+              {index && <span className="mr-2 text-navy-300">{index}</span>}
+              {s.eyebrow}
+            </p>
+            <h2 id="apps-teaser-title" className="mt-4 text-section font-semibold text-white">
+              {s.title}
+            </h2>
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-navy-200">{s.text}</p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <a href={path("apps")} className="btn-primary group">
+                {s.cta}
+                <ArrowRight size={16} aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-1" />
+              </a>
+              <a
+                href={path("offers", "#offers")}
+                className="inline-flex items-center justify-center rounded-full border border-white/20 px-6 py-3 text-sm font-semibold text-white transition-colors duration-200 hover:border-white/50"
+              >
+                {s.secondary}
+              </a>
+            </div>
+          </div>
+          <ul className="grid gap-3">
+            {s.points.map((point, i) => {
+              const Icon = KIND_ICONS[[0, 1, 3][i]];
+              return (
+                <li key={point} className="flex items-center gap-4 rounded-2xl border border-white/10 bg-white/[0.04] p-4 text-sm text-navy-100">
+                  <span aria-hidden="true" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent text-white">
+                    <Icon size={18} />
+                  </span>
+                  {point}
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 // Who the app service is for: businesses, individuals, any kind of project.
 export function AppAudiences({ index }) {
   const { t, path } = useLanguage();

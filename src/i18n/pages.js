@@ -27,6 +27,7 @@ export const pages = {
         anchors: [
           { id: "services", label: "Solutions" },
           { id: "cases", label: "Cas d'usage" },
+          { id: "apps", label: "Applications" },
         ],
       },
       apps: {
@@ -59,7 +60,7 @@ export const pages = {
       offers: {
         title: "Offres d'automatisation IA à prix fixe et FAQ — BoncelliAI",
         description:
-          "Trois formules claires : automatisation ciblée, agent IA complet ou partenaire automatisation. Prix fixe après l'appel de cadrage, engagements écrits et réponses à vos questions.",
+          "Quatre formules claires : automatisation ciblée, agent IA complet, partenaire automatisation ou application sur mesure. Prix fixe après l'appel de cadrage, engagements écrits et réponses à vos questions.",
         eyebrow: "Offres",
         heading: "Des formules claires, un prix fixe",
         intro:
@@ -113,7 +114,7 @@ export const pages = {
         },
         offers: {
           title: "Offres et FAQ",
-          text: "Trois formules à prix fixe, mes engagements et les réponses aux questions fréquentes.",
+          text: "Quatre formules à prix fixe, mes engagements et les réponses aux questions fréquentes.",
           cta: "Voir les offres",
         },
         about: {
@@ -149,6 +150,7 @@ export const pages = {
         anchors: [
           { id: "services", label: "Solutions" },
           { id: "cases", label: "Use cases" },
+          { id: "apps", label: "Apps" },
         ],
       },
       apps: {
@@ -180,7 +182,7 @@ export const pages = {
       offers: {
         title: "Fixed-Price AI Automation Packages & FAQ — BoncelliAI",
         description:
-          "Three clear packages: targeted automation, full AI agent or automation partner. Fixed price after the scoping call, written commitments and answers to your questions.",
+          "Four clear packages: targeted automation, full AI agent, automation partner or custom app. Fixed price after the scoping call, written commitments and answers to your questions.",
         eyebrow: "Packages",
         heading: "Clear packages, a fixed price",
         intro: "Pick the format that suits you. The exact price is set after the scoping call, before any work starts.",
@@ -233,7 +235,7 @@ export const pages = {
         },
         offers: {
           title: "Packages & FAQ",
-          text: "Three fixed-price packages, my commitments and answers to common questions.",
+          text: "Four fixed-price packages, my commitments and answers to common questions.",
           cta: "See packages",
         },
         about: {

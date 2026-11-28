@@ -21,7 +21,7 @@ BoncelliAI designs, builds and documents AI agents and workflows that answer cus
 - Use cases: tier-1 customer support, lead qualification, supplier-invoice entry, appointment reminders, client onboarding, résumé screening (typical gains are estimates)
 - Savings calculator: hours and value freed per year, from hours/week, hourly cost and automatable share
 - Quick diagnostic: three questions that suggest a first automation and a suitable package
-- Packages: Targeted automation (a few days), Full AI agent (1 to 3 weeks, most requested), Automation partner (ongoing monthly). Fixed price quoted after the scoping call.
+- Packages: Targeted automation (a few days), Full AI agent (1 to 3 weeks, most requested), Automation partner (ongoing monthly), Custom app (3 to 8 weeks, web or mobile, for businesses, individuals and any project). Fixed price quoted after the scoping call.
 - Process: scoping call (day 1), design and build (days 2 to 15), delivery and follow-up
 - Commitments: fixed price and clear scope, client keeps credentials, bilingual documentation, alerts and follow-up included
 

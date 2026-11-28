@@ -273,7 +273,7 @@ export const en = {
   },
   offers: {
     eyebrow: "Packages",
-    title: "Three ways to work together",
+    title: "Four ways to work together",
     subtitle: "A fixed price is quoted after the scoping call, based on scope. No surprise invoices.",
     popular: "Most requested",
     deliveryLabel: "Timeline",
@@ -319,6 +319,19 @@ export const en = {
           "Monitoring and maintenance",
           "Priority response",
           "Monthly savings report",
+        ],
+      },
+      {
+        name: "Custom app",
+        tagline: "Your idea becomes a real app.",
+        delivery: "3 to 8 weeks",
+        ideal: "Businesses, individuals and projects of every kind",
+        features: [
+          "Screen mockups before development",
+          "Web or mobile app that works on every screen",
+          "User accounts, payments or AI as needed",
+          "Code and accounts you own",
+          "30 days of adjustments after launch",
         ],
       },
     ],

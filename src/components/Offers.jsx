@@ -2,8 +2,10 @@ import { ArrowRight, Check, Clock3, Sparkles, Target } from "lucide-react";
 import { useLanguage } from "../i18n/LanguageContext.jsx";
 import { requestPrefill } from "../lib/prefill.js";
 import SectionHeading from "./SectionHeading.jsx";
+import { APP_TOPIC_INDEX } from "./AppDevelopment.jsx";
 
 const FEATURED = 1; // index of the highlighted package
+const APP_OFFER = 3; // "Custom app" package: preselects the app topic in the contact form
 
 export default function Offers({ index }) {
   const { t, path } = useLanguage();
@@ -13,7 +15,7 @@ export default function Offers({ index }) {
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <SectionHeading id="offers-title" index={index} eyebrow={t.offers.eyebrow} title={t.offers.title} subtitle={t.offers.subtitle} />
 
-        <ul className="mt-16 grid gap-5 lg:grid-cols-3 lg:items-stretch">
+        <ul className="mt-16 grid gap-5 sm:grid-cols-2 xl:grid-cols-4 xl:items-stretch">
           {t.offers.items.map((offer, index) => {
             const featured = index === FEATURED;
             return (
@@ -22,9 +24,9 @@ export default function Offers({ index }) {
                 data-reveal
                 data-spotlight
                 style={{ "--reveal-delay": `${index * 100}ms` }}
-                className={`spotlight relative flex flex-col overflow-hidden rounded-3xl border p-7 transition-[box-shadow,border-color,transform] duration-300 hover:-translate-y-1 sm:p-9 ${
+                className={`spotlight relative flex flex-col overflow-hidden rounded-3xl border p-7 transition-[box-shadow,border-color,transform] duration-300 hover:-translate-y-1 sm:p-8 xl:p-7 ${
                   featured
-                    ? "on-dark border-navy-800 bg-navy-900 text-white shadow-glow lg:-my-4"
+                    ? "on-dark border-navy-800 bg-navy-900 text-white shadow-glow xl:-my-4"
                     : "border-navy-100 bg-white shadow-card hover:border-accent/30 hover:shadow-card-hover"
                 }`}
               >
@@ -96,7 +98,12 @@ export default function Offers({ index }) {
 
                 <a
                   href={path("contact")}
-                  onClick={() => requestPrefill({ message: `${offer.name} — ${offer.tagline}` })}
+                  onClick={() =>
+                    requestPrefill({
+                      message: `${offer.name} — ${offer.tagline}`,
+                      ...(index === APP_OFFER ? { topicIndex: APP_TOPIC_INDEX } : {}),
+                    })
+                  }
                   className={`group relative mt-9 inline-flex w-full items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold transition-all duration-200 hover:-translate-y-0.5 ${
                     featured
                       ? "bg-accent text-white shadow-[0_12px_32px_-12px_rgba(91,75,255,0.9)] hover:bg-accent-dark"

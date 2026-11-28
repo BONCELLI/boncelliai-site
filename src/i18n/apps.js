@@ -3,6 +3,14 @@
 
 export const apps = {
   fr: {
+    teaser: {
+      eyebrow: "Nouveau · Création d'applications",
+      title: "Besoin d'une application, pas seulement d'une automatisation?",
+      text: "Je développe aussi des applications web et mobiles sur mesure pour les entreprises, les particuliers et les projets de tout genre : portail client, outil interne, MVP, boutique en ligne ou application avec IA.",
+      points: ["Maquette et prix fixe avant le développement", "Code et accès qui vous appartiennent", "IA et automatisations intégrées si besoin"],
+      cta: "Découvrir l'offre applications",
+      secondary: "Voir le pack",
+    },
     audiences: {
       eyebrow: "Pour qui",
       title: "Une application pensée pour votre réalité",
@@ -80,6 +88,14 @@ export const apps = {
   },
 
   en: {
+    teaser: {
+      eyebrow: "New · App development",
+      title: "Need an app, not just an automation?",
+      text: "I also build custom web and mobile apps for businesses, individuals and projects of every kind: client portal, internal tool, MVP, online store or AI-powered app.",
+      points: ["Mockup and fixed price before development", "Code and accounts you own", "Built-in AI and automations if needed"],
+      cta: "Explore app development",
+      secondary: "See the package",
+    },
     audiences: {
       eyebrow: "Who it's for",
       title: "An app built around how you actually work",

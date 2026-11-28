@@ -63,16 +63,6 @@ function structuredData(lang, page) {
                 provider: { "@id": orgId },
               },
             })),
-            {
-              "@type": "Offer",
-              itemOffered: {
-                "@type": "Service",
-                name: t.pages.meta.apps.eyebrow,
-                description: t.pages.meta.apps.description,
-                url: pageUrl(lang, "apps"),
-                provider: { "@id": orgId },
-              },
-            },
           ],
         },
       },
