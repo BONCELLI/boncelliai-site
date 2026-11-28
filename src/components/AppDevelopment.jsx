@@ -86,7 +86,7 @@ export function AppAudiences({ index }) {
         <ul className="mt-16 grid gap-5 lg:grid-cols-3">
           {a.items.map((item, i) => {
             const Icon = AUDIENCE_ICONS[i];
-            const featured = i === 0;
+            const featured = true; // all audience cards use the dark style
             return (
               <li
                 key={item.title}
@@ -177,16 +177,16 @@ export function AppKinds({ index }) {
                 data-reveal
                 data-spotlight
                 style={{ "--reveal-delay": `${(i % 3) * 80}ms` }}
-                className="spotlight group rounded-2xl border border-navy-100 bg-white p-6 shadow-card transition-[box-shadow,border-color,transform] duration-300 hover:-translate-y-1 hover:border-accent/30 hover:shadow-card-hover"
+                className="spotlight on-dark group relative overflow-hidden rounded-2xl border border-white/10 bg-navy-900 p-6 shadow-card transition-[box-shadow,border-color,transform] duration-300 hover:-translate-y-1 hover:border-accent/50 hover:shadow-glow"
               >
                 <span
                   aria-hidden="true"
-                  className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent/10 text-accent-dark transition-colors duration-300 group-hover:bg-accent group-hover:text-white"
+                  className="relative flex h-10 w-10 items-center justify-center rounded-xl bg-white/[0.06] text-accent-soft transition-colors duration-300 group-hover:bg-accent group-hover:text-white"
                 >
                   <Icon size={19} />
                 </span>
-                <h3 className="mt-5 text-lg font-semibold tracking-tight text-navy-900">{item.title}</h3>
-                <p className="mt-2 text-[0.95rem] leading-relaxed text-navy-500">{item.text}</p>
+                <h3 className="relative mt-5 text-lg font-semibold tracking-tight text-white">{item.title}</h3>
+                <p className="relative mt-2 text-[0.95rem] leading-relaxed text-navy-300">{item.text}</p>
               </li>
             );
           })}
@@ -223,27 +223,27 @@ export function AppSteps({ index }) {
               key={step.title}
               data-reveal
               style={{ "--reveal-delay": `${i * 100}ms` }}
-              className="relative rounded-2xl border border-navy-100 bg-white p-6 shadow-card"
+              className="on-dark relative rounded-2xl border border-white/10 bg-navy-900 p-6 shadow-card"
             >
               <span
                 aria-hidden="true"
-                className="flex h-11 w-11 items-center justify-center rounded-full border border-accent/30 font-mono text-sm font-medium text-accent-dark"
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-accent/50 bg-accent/15 font-mono text-sm font-medium text-accent-soft"
               >
                 {String(i + 1).padStart(2, "0")}
               </span>
-              <p className="mt-5 font-mono text-[0.68rem] font-medium uppercase tracking-[0.14em] text-accent-dark">{step.label}</p>
-              <h3 className="mt-2 text-lg font-semibold tracking-tight text-navy-900">{step.title}</h3>
-              <p className="mt-2 text-[0.95rem] leading-relaxed text-navy-500">{step.text}</p>
+              <p className="mt-5 font-mono text-[0.68rem] font-medium uppercase tracking-[0.14em] text-accent-soft">{step.label}</p>
+              <h3 className="mt-2 text-lg font-semibold tracking-tight text-white">{step.title}</h3>
+              <p className="mt-2 text-[0.95rem] leading-relaxed text-navy-300">{step.text}</p>
             </li>
           ))}
         </ol>
 
-        <div data-reveal className="mt-12 rounded-3xl border border-navy-100 bg-bone/70 p-7 sm:p-9">
-          <h3 className="font-mono text-xs font-medium uppercase tracking-[0.16em] text-navy-500">{s.included}</h3>
+        <div data-reveal className="on-dark mt-12 rounded-3xl border border-white/10 bg-navy-900 p-7 shadow-card sm:p-9">
+          <h3 className="font-mono text-xs font-medium uppercase tracking-[0.16em] text-navy-300">{s.included}</h3>
           <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {s.includedItems.map((item) => (
-              <li key={item} className="flex items-start gap-3 text-sm text-navy-700">
-                <span aria-hidden="true" className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-accent/10 text-accent-dark">
+              <li key={item} className="flex items-start gap-3 text-sm text-navy-100">
+                <span aria-hidden="true" className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-signal/20 text-emerald-300">
                   <Check size={12} strokeWidth={3} />
                 </span>
                 {item}
