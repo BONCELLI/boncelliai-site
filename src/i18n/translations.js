@@ -8,9 +8,9 @@ import { fr } from "./fr.js";
 import { en } from "./en.js";
 import { pages } from "./pages.js";
 import { apps } from "./apps.js";
-import { moreCases } from "./cases.js";
+import { casesUi, moreCases } from "./cases.js";
 
 export const translations = {
-  fr: { ...fr, pages: pages.fr, apps: apps.fr, cases: { ...fr.cases, items: [...fr.cases.items, ...moreCases.fr] } },
-  en: { ...en, pages: pages.en, apps: apps.en, cases: { ...en.cases, items: [...en.cases.items, ...moreCases.en] } },
+  fr: { ...fr, pages: pages.fr, apps: apps.fr, cases: { ...fr.cases, ...casesUi.fr, items: [...fr.cases.items, ...moreCases.fr] } },
+  en: { ...en, pages: pages.en, apps: apps.en, cases: { ...en.cases, ...casesUi.en, items: [...en.cases.items, ...moreCases.en] } },
 };

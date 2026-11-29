@@ -2,19 +2,29 @@ import { useState } from "react";
 import { AnimatePresence, LazyMotion, m } from "framer-motion";
 
 const loadFeatures = () => import("../lib/motionFeatures.js").then((mod) => mod.default);
-import { ArrowRight, TrendingUp } from "lucide-react";
+import { ArrowRight, ChevronDown, TrendingUp } from "lucide-react";
 import { useLanguage } from "../i18n/LanguageContext.jsx";
 import { logoSrc } from "../data/logos.js";
 import SectionHeading from "./SectionHeading.jsx";
 
 const CATEGORY_KEYS = ["support", "sales", "admin", "ops"];
+const BATCH = 6; // cards shown at a time under the "All" filter
 
 // Filterable gallery of real-world automation recipes. Cards animate in, out
 // and across the grid when the filter changes (Framer Motion layout animations).
 export default function UseCases({ index }) {
   const { t, path } = useLanguage();
   const [filter, setFilter] = useState("all");
-  const items = t.cases.items.filter((item) => filter === "all" || item.category === filter);
+  const [visible, setVisible] = useState(BATCH);
+  const matching = t.cases.items.filter((item) => filter === "all" || item.category === filter);
+  // "All" is paged in batches; a single category is short enough to show whole.
+  const paged = filter === "all";
+  const items = paged ? matching.slice(0, visible) : matching;
+  const remaining = paged ? matching.length - items.length : 0;
+  const chooseFilter = (key) => {
+    setFilter(key);
+    setVisible(BATCH);
+  };
 
   return (
     <section id="cases" aria-labelledby="cases-title" className="border-y border-navy-100 bg-bone py-24 sm:py-32">
@@ -28,7 +38,7 @@ export default function UseCases({ index }) {
               <button
                 key={key}
                 type="button"
-                onClick={() => setFilter(key)}
+                onClick={() => chooseFilter(key)}
                 aria-pressed={active}
                 className={`cursor-pointer rounded-full border px-4 py-2 text-sm font-medium transition-colors duration-200 ${
                   active
@@ -46,14 +56,15 @@ export default function UseCases({ index }) {
           <LazyMotion features={loadFeatures}>
             <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               <AnimatePresence mode="popLayout" initial={false}>
-                {items.map((item) => (
+                {items.map((item, i) => (
                   <m.li
                     layout
                     key={item.title}
-                    initial={{ opacity: 0, scale: 0.96 }}
-                    animate={{ opacity: 1, scale: 1 }}
+                    initial={{ opacity: 0, y: 32, scale: 0.96 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, scale: 0.96 }}
-                    transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                    // Cards of a newly revealed batch arrive one after another.
+                    transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1], delay: paged ? (i % BATCH) * 0.07 : 0 }}
                     data-spotlight
                     className="spotlight on-dark group relative flex flex-col overflow-hidden rounded-3xl border border-white/10 bg-navy-900 p-7 shadow-card transition-[box-shadow,border-color] duration-300 hover:border-accent/50 hover:shadow-glow"
                   >
@@ -118,6 +129,29 @@ export default function UseCases({ index }) {
               </AnimatePresence>
             </ul>
           </LazyMotion>
+
+          {paged && (remaining > 0 || matching.length > BATCH) && (
+            <div className="mt-10 flex justify-center">
+              <button
+                type="button"
+                onClick={() => (remaining > 0 ? setVisible((v) => v + BATCH) : setVisible(BATCH))}
+                aria-expanded={remaining === 0}
+                className="group inline-flex cursor-pointer items-center gap-2 rounded-full bg-navy-900 px-6 py-3 text-sm font-semibold text-white shadow-card transition-all duration-200 hover:-translate-y-0.5 hover:bg-accent hover:shadow-glow"
+              >
+                {remaining > 0 ? t.cases.showMore : t.cases.showLess}
+                {remaining > 0 && (
+                  <span className="rounded-full bg-white/10 px-2 py-0.5 text-xs font-medium text-navy-100">
+                    {t.cases.remaining.replace("{n}", remaining)}
+                  </span>
+                )}
+                <ChevronDown
+                  size={16}
+                  aria-hidden="true"
+                  className={`transition-transform duration-300 ${remaining > 0 ? "group-hover:translate-y-0.5" : "rotate-180"}`}
+                />
+              </button>
+            </div>
+          )}
         </div>
 
         <div data-reveal className="mt-12 text-center">
