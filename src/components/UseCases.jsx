@@ -139,11 +139,6 @@ export default function UseCases({ index }) {
                 className="group inline-flex cursor-pointer items-center gap-2 rounded-full bg-navy-900 px-6 py-3 text-sm font-semibold text-white shadow-card transition-all duration-200 hover:-translate-y-0.5 hover:bg-accent hover:shadow-glow"
               >
                 {remaining > 0 ? t.cases.showMore : t.cases.showLess}
-                {remaining > 0 && (
-                  <span className="rounded-full bg-white/10 px-2 py-0.5 text-xs font-medium text-navy-100">
-                    {t.cases.remaining.replace("{n}", remaining)}
-                  </span>
-                )}
                 <ChevronDown
                   size={16}
                   aria-hidden="true"

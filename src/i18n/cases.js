@@ -279,6 +279,6 @@ export const moreCases = {
 
 // Labels for the "show more" button under the "All" filter.
 export const casesUi = {
-  fr: { showMore: "Voir plus d'exemples", showLess: "Voir moins", remaining: "{n} de plus" },
-  en: { showMore: "Show more examples", showLess: "Show less", remaining: "{n} more" },
+  fr: { showMore: "Voir plus d'exemples", showLess: "Voir moins" },
+  en: { showMore: "Show more examples", showLess: "Show less" },
 };
