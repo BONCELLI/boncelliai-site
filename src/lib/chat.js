@@ -31,17 +31,17 @@ export function saveSession(session) {
   }
 }
 
-// n8n Chat Trigger contract: same request as the official @n8n/chat widget.
+// Goes through the Cloudflare function, never straight to n8n.
 export async function askAgent(sessionId, chatInput, signal) {
   const controller = new AbortController();
   const abort = () => controller.abort();
   const timer = setTimeout(abort, TIMEOUT_MS);
   signal.addEventListener("abort", abort);
   try {
-    const response = await fetch(siteConfig.chatWebhookUrl, {
+    const response = await fetch(siteConfig.chatEndpoint, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ action: "sendMessage", sessionId, chatInput }),
+      body: JSON.stringify({ sessionId, chatInput }),
       signal: controller.signal,
     });
     if (!response.ok) throw new Error(`Chat webhook: ${response.status}`);

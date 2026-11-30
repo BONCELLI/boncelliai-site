@@ -28,6 +28,6 @@ export const siteConfig = {
   // submissions directly by email. Leave empty to fall back to a mailto: link.
   contactFormEndpoint: "https://formspree.io/f/xkjokall",
 
-  // n8n Chat Trigger URL behind the chat bubble. Leave "" to hide the chat.
-  chatWebhookUrl: "https://n8n.boncelliai.com/webhook/boncelli-chat-web/chat",
+  // Chat endpoint (functions/api/chat.js, which relays to n8n). Leave "" to hide the chat.
+  chatEndpoint: "/api/chat",
 };

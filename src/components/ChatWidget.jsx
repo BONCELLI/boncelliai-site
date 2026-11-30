@@ -44,7 +44,7 @@ function Bubble({ role, children }) {
   );
 }
 
-// Chat bubble + window connected to the n8n chat agent (siteConfig.chatWebhookUrl).
+// Chat bubble + window connected to the n8n chat agent (siteConfig.chatEndpoint).
 export default function ChatWidget() {
   const { t, path } = useLanguage();
   const c = t.chat;
@@ -130,7 +130,7 @@ export default function ChatWidget() {
     }
   };
 
-  if (!siteConfig.chatWebhookUrl) return null;
+  if (!siteConfig.chatEndpoint) return null;
 
   return (
     <>
