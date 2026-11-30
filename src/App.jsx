@@ -20,6 +20,7 @@ import { AppAudiences, AppKinds, AppSteps, AppTeaser } from "./components/AppDev
 import Footer from "./components/Footer.jsx";
 import MobileCta from "./components/MobileCta.jsx";
 import BackToTop from "./components/BackToTop.jsx";
+import ChatWidget from "./components/ChatWidget.jsx";
 import LangSuggest from "./components/LangSuggest.jsx";
 
 // One shared observer animates every [data-reveal] element once it scrolls
@@ -151,6 +152,7 @@ export default function App() {
       <MobileCta />
       <BackToTop />
       <LangSuggest />
+      <ChatWidget />
     </>
   );
 }
