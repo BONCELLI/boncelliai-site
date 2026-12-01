@@ -138,18 +138,14 @@ export default function About({ index }) {
                       <div className="min-w-0 flex-1">
                         <dt className="font-mono text-[0.68rem] font-medium uppercase tracking-[0.14em] text-navy-400">{item.label}</dt>
                         <dd className="mt-1 flex flex-wrap gap-1.5">
-                          {chips.length > 1 ? (
-                            chips.map((chip) => (
+                          {chips.map((chip) => (
                               // The outer span stays still as the hover target, so the tilt can't make it flicker.
                               <span key={chip} className="group/chip relative hover:z-[1]">
                                 <span className="block cursor-default rounded-full border border-navy-100 bg-white px-2.5 py-0.5 text-xs font-semibold text-navy-800 shadow-sm transition-all duration-300 group-hover/chip:-rotate-6 group-hover/chip:scale-110 group-hover/chip:border-accent group-hover/chip:bg-accent group-hover/chip:text-white">
                                   {chip}
                                 </span>
                               </span>
-                            ))
-                          ) : (
-                            <span className="text-sm font-semibold text-navy-900">{item.value}</span>
-                          )}
+                          ))}
                         </dd>
                       </div>
                     </div>
